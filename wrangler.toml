@@ -1,0 +1,23 @@
+name = "mafia-de-cuba"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+account_id = "db0374b37171e14e52b085a4b4f0d1dc"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "MafiaCubaRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MafiaCubaRoom"]

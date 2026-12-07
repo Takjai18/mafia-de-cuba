@@ -1,0 +1,14 @@
+{
+  "name": "mafia-de-cuba",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Mafia de Cuba (古巴黑手黨・午夜雪茄盒) — Mode C Single Cloudflare Worker + Static Assets + Durable Objects",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

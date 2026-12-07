@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>💎 古巴黑手黨・午夜雪茄盒 | Mafia de Cuba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <style>
+    :root {
+      --bg-page: #0E1016;
+      --bg-vignette: radial-gradient(ellipse at 50% 20%, #1E1A2B 0%, #0E1016 70%);
+      --bg-surface: #171923;
+      --bg-surface-alt: #202332;
+      --accent-brass: #D4AF37;
+      --accent-brass-dim: rgba(212, 175, 55, 0.22);
+      --accent-violet: #8B5CF6;
+      --accent-crimson: #DC2626;
+      --accent-teal: #2DD4BF;
+      --text-primary: #F3EDE2;
+      --text-muted: #A39B8B;
+      --border-ornate: 1px solid rgba(212, 175, 55, 0.42);
+      --radius-card: 16px;
+      --radius-btn: 10px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --font-display: 'Noto Serif TC', 'Songti TC', Georgia, serif;
+      --font-body: 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-page);
+      background-image: var(--bg-vignette);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .serif { font-family: var(--font-display); }
+
+    /* Top Navigation Bar (Z-index: 150) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: rgba(14, 16, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--accent-brass);
+      white-space: nowrap;
+    }
+
+    .room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-btn);
+      border: var(--border-ornate);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent-brass);
+      background: #282c3f;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { min-height: 36px; padding: 5px 11px; font-size: 0.84rem; }
+
+    .btn-brass {
+      background: linear-gradient(135deg, #E2C15A 0%, #B88F24 100%);
+      color: #0E1016;
+      border-color: #F2D77E;
+    }
+    .btn-brass:hover:not(:disabled) { background: linear-gradient(135deg, #ECCD6B 0%, #C89F2F 100%); }
+
+    .btn-host {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: rgba(139, 92, 246, 0.65);
+      color: #E9D5FF;
+    }
+    .btn-host:hover:not(:disabled) { background: rgba(139, 92, 246, 0.34); }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+      border-color: #F87171;
+      color: #FFF5F5;
+    }
+    .btn-crimson:hover:not(:disabled) { background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%); }
+
+    .btn-teal {
+      background: rgba(45, 212, 191, 0.16);
+      border-color: rgba(45, 212, 191, 0.55);
+      color: #CCFBF1;
+    }
+
+    .stage {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    .tarot-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: var(--border-ornate);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow:
+        inset 0 0 0 4px var(--bg-surface),
+        inset 0 0 0 5px var(--accent-brass-dim),
+        var(--shadow-card);
+    }
+
+    .phase-banner {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      position: relative;
+    }
+    .phase-banner::before,
+    .phase-banner::after {
+      content: "";
+      display: block;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-brass), transparent);
+      margin: 8px auto;
+      max-width: 480px;
+    }
+    .phase-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 900;
+      color: var(--accent-brass);
+      margin: 0;
+      letter-spacing: 0.06em;
+    }
+    .phase-sub {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin: 4px 0 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+    @media (max-width: 840px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-brass);
+      margin-bottom: 6px;
+    }
+    .input, .select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #0F111A;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+    .input:focus, .select:focus {
+      outline: 2px solid var(--accent-brass);
+      border-color: var(--accent-brass);
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 400;
+      max-width: 92vw;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #202332;
+      border: 1px solid var(--accent-brass);
+      color: var(--text-primary);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      font-weight: 700;
+      display: none;
+    }
+    .toast-bar.show { display: block; }
+    .toast-bar.error { border-color: #F87171; background: #2D1419; color: #FEE2E2; }
+
+    .seat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .seat-card {
+      position: relative;
+      background: var(--bg-surface-alt);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .seat-card.has-box {
+      border-color: var(--accent-brass);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+    }
+    .seat-card.boss {
+      border-color: #E2C15A;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.14), var(--bg-surface-alt));
+    }
+    .seat-card.eliminated {
+      opacity: 0.55;
+      border-color: rgba(220, 38, 38, 0.45);
+    }
+    .seat-card.me { outline: 2px solid var(--accent-teal); }
+    .seat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .seat-num {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--accent-brass);
+      background: rgba(212, 175, 55, 0.14);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .seat-name {
+      font-weight: 700;
+      font-size: 1rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+    .badge-brass { background: rgba(212, 175, 55, 0.22); color: #F5DF96; }
+    .badge-crimson { background: rgba(220, 38, 38, 0.28); color: #FECACA; }
+    .badge-teal { background: rgba(45, 212, 191, 0.2); color: #99F6E4; }
+    .badge-violet { background: rgba(139, 92, 246, 0.25); color: #DDD6FE; }
+
+    .cigar-vault {
+      background: linear-gradient(160deg, #2A1B12 0%, #18100C 100%);
+      border: 2px solid var(--accent-brass);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.7), 0 14px 34px rgba(0, 0, 0, 0.6);
+    }
+    .cigar-lid-cover {
+      text-align: center;
+      padding: 28px 16px;
+      background: repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.04) 0 10px, transparent 10px 20px);
+      border: 1px dashed rgba(212, 175, 55, 0.55);
+      border-radius: 12px;
+    }
+    .diamond-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(14, 16, 22, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      margin-bottom: 14px;
+    }
+    .diamond-gem {
+      font-size: 1.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px rgba(45, 212, 191, 0.45));
+    }
+    .diamond-gem.fake { filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.75)); }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .token-chip {
+      min-height: 54px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      background: #171923;
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .token-chip:hover { border-color: var(--accent-brass); background: #222638; }
+    .token-chip.selected {
+      border-color: var(--accent-brass);
+      background: rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+    }
+
+    .secret-hold-card {
+      user-select: none;
+      -webkit-user-select: none;
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+      background: linear-gradient(145deg, #161E24 0%, #141620 100%);
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .secret-content {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      text-align: left;
+    }
+
+    .hud-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .hud-box {
+      background: var(--bg-surface);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .hud-label { font-size: 0.78rem; color: var(--text-muted); }
+    .hud-value {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent-brass);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cleaner-alert {
+      border: 2px solid #F87171;
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.45), rgba(23, 25, 35, 0.95));
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .log-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+    .log-item {
+      font-size: 0.86rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid rgba(212, 175, 55, 0.5);
+    }
+    .log-item.accuse { border-left-color: var(--accent-crimson); }
+    .log-item.win { border-left-color: var(--accent-teal); background: rgba(45, 212, 191, 0.1); }
+    .log-item.special { border-left-color: var(--accent-violet); background: rgba(139, 92, 246, 0.12); }
+
+    dialog {
+      max-width: min(680px, 94vw);
+      width: 100%;
+      max-height: 88dvh;
+      padding: 0;
+      border-radius: 18px;
+      border: 1px solid var(--accent-brass);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+    }
+    dialog::backdrop {
+      background: rgba(6, 7, 11, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .dialog-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--accent-brass);
+    }
+    .dialog-body {
+      padding: 18px;
+      overflow-y: auto;
+      max-height: calc(88dvh - 64px);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .toggle-row:last-child { border-bottom: none; }
+
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .audit-table th, .audit-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+    .audit-table th { color: var(--accent-brass); font-weight: 700; }
+
+    .qr-box {
+      display: inline-flex;
+      padding: 14px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      margin: 10px auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>💎 古巴黑手黨</span>
+      <span id="nav-room-pill" class="room-pill" style="display:none;">房號 <strong id="nav-room-code">----</strong></span>
+    </div>
+    <nav class="nav-actions" aria-label="主要操作">
+      <button type="button" class="btn btn-sm" id="btn-qr">📱 QR Code</button>
+      <button type="button" class="btn btn-sm" id="btn-rules">📖 規則</button>
+      <button type="button" class="btn btn-sm" id="btn-settings">⚙️ 設定/題庫</button>
+      <button type="button" class="btn btn-sm btn-host" id="btn-host">🛠️ 主持後台</button>
+      <button type="button" class="btn btn-sm" id="btn-sfx" title="音效開關">🔊</button>
+      <button type="button" class="btn btn-sm" id="btn-reset">🔄 重開</button>
+    </nav>
+  </header>
+
+  <main class="stage" id="app-root"></main>
+  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite"></div>
+
+  <dialog id="dlg-qr" aria-labelledby="dlg-qr-title">
+    <div class="dialog-head">
+      <h2 id="dlg-qr-title">📱 掃描加入哈瓦那俱樂部</h2>
+      <button type="button" class="btn btn-sm" data-close-dialog="dlg-qr">✕ 關閉</button>
+    </div>
+    <div class="dialog-body" style="text-align:center;">
+      <p style="margin-top:0;color:var(--text-muted);">團友用手機掃描二維碼，或輸入房號即時入座：</p>
+      <div id="qr-container" class="qr-box"></div>
+      <div style="font-size:2rem;font-weight:900;letter-spacing:0.18em;color:var(--accent-brass);margin:8px 0;" id="qr-room-pin" class="tabular">----</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+        <button type="button" class="btn btn-brass" id="btn-copy-link">📋 複製入房連結</button>
+      </div>
+      <p id="qr-url-text" style="font-size:0.78rem;color:var(--text-muted);word-break:break-all;margin-top:10px;"></p>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-rules" aria-labelledby="dlg-rules-title">
+    <div class="dialog-head">
+      <h2 id="dlg-rules-title">📖 遊戲規則與全角色圖鑑（基礎版 + 革命擴充）</h2>
+      <button type="button" class="btn btn-sm" data-close-dialog="dlg-rules">✕ 關閉</button>
+    </div>
+    <div class="dialog-body" id="rules-content"></div>
+  </dialog>
+
+  <dialog id="dlg-settings" aria-labelledby="dlg-settings-title">
+    <div class="dialog-head">
+      <h2 id="dlg-settings-title">⚙️ 設定與角色配置包</h2>
+      <button type="button" class="btn btn-sm" data-close-dialog="dlg-settings">✕ 關閉</button>
+    </div>
+    <div class="dialog-body" id="settings-content"></div>
+  </dialog>
+
+  <dialog id="dlg-host" aria-labelledby="dlg-host-title">
+    <div class="dialog-head">
+      <h2 id="dlg-host-title">🛠️ 主持後台控制中心</h2>
+      <button type="button" class="btn btn-sm" data-close-dialog="dlg-host">✕ 關閉</button>
+    </div>
+    <div class="dialog-body" id="host-content"></div>
+  </dialog>
+
+  <script>
+    const INITIAL_HTML_SNAPSHOT = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+    const CLIENT_CONFIG = {
+      STORAGE_PREFIX: "mafia_cuba_v1_",
+      PING_INTERVAL_MS: 20000,
+      RECONNECT_BASE_MS: 1200,
+      MAX_RECONNECT_MS: 8000,
+      DEFAULT_PRESETS: [
+        {
+          id: "classic",
+          name: "🎩 經典基礎版（推薦首局）",
+          desc: "原汁原味：15 鑽、忠臣、臥底、司機、美酒、首家黑絨布袋。",
+          patch: { feltBagEnabled: true, useCleaner: false, useDiamondLover: false, useTraitor: false, revolutionariesCount: 0, useCrookedLawyer: false, useFakeDiamond: false }
+        },
+        {
+          id: "cleaner",
+          name: "💥 基礎版 + 清道夫殺手",
+          desc: "加入清道夫，教父指認時有 6.5 秒開火狙擊臥底的刺激反應窗！",
+          patch: { feltBagEnabled: true, useCleaner: true, useDiamondLover: false, useTraitor: false, revolutionariesCount: 0, useCrookedLawyer: false, useFakeDiamond: false }
+        },
+        {
+          id: "revolution",
+          name: "✊ 革命風暴（革命分子 + 貪污律師 + 假鑽石）",
+          desc: "革命擴充精選：假鑽石免死一次、貪污律師見風轉舵、革命分子引爆底層反擊！",
+          patch: { feltBagEnabled: true, useCleaner: false, useDiamondLover: false, useTraitor: false, revolutionariesCount: 1, useCrookedLawyer: true, useFakeDiamond: true }
+        },
+        {
+          id: "traitor_coup",
+          name: "👑 權力篡位（叛徒與黨羽 + 鑽石情人）",
+          desc: "無美酒容錯！教父一旦失手，叛徒立即奪權接任新教父繼續追查！",
+          patch: { feltBagEnabled: true, useCleaner: false, useDiamondLover: true, useTraitor: true, revolutionariesCount: 0, useCrookedLawyer: false, useFakeDiamond: false }
+        },
+        {
+          id: "chaos_all",
+          name: "🔥 哈瓦那大亂鬥（全擴充混搭，適合 9–16 人）",
+          desc: "清道夫、鑽石情人、革命分子、貪污律師、假鑽石全數登場！",
+          patch: { feltBagEnabled: true, useCleaner: true, useDiamondLover: true, useTraitor: false, revolutionariesCount: 1, useCrookedLawyer: true, useFakeDiamond: true }
+        }
+      ]
+    };
+
+    const memoryFallbackStore = new Map();
+    const safeStorage = {
+      available: true,
+      warned: false,
+      _warnFallback() {
+        this.available = false;
+        if (!this.warned && typeof showToast === "function") {
+          this.warned = true;
+          showToast("偵測到無痕模式或儲存空間受限，已啟用記憶體暫存（請勿重新整理頁面）。", true);
+        }
+      },
+      get(key) {
+        try { return window.localStorage.getItem(CLIENT_CONFIG.STORAGE_PREFIX + key); }
+        catch (_) { this._warnFallback(); return memoryFallbackStore.get(key) ?? null; }
+      },
+      set(key, val) {
+        try { window.localStorage.setItem(CLIENT_CONFIG.STORAGE_PREFIX + key, String(val)); }
+        catch (_) { this._warnFallback(); memoryFallbackStore.set(key, String(val)); }
+      },
+      remove(key) {
+        try { window.localStorage.removeItem(CLIENT_CONFIG.STORAGE_PREFIX + key); }
+        catch (_) { this._warnFallback(); memoryFallbackStore.delete(key); }
+      }
+    };
+
+    function getRoleMeta(role, cleanNaming = false) {
+      const map = {
+        GODFATHER: { emoji: "🎩", name: cleanNaming ? "家族大老" : "教父", desc: "追回全部失竊鑽石即與忠臣同勝。" },
+        THIEF: { emoji: "💎", name: "小偷", desc: "教父倒台時，存活且真鑽石最多的小偷獲勝（同分同勝）。" },
+        LOYAL: { emoji: "🛡️", name: "忠臣", desc: "協助教父找出所有小偷，教父勝即同勝。" },
+        AGENT: { emoji: "🕵️", name: "臥底探員 (FBI/CIA)", desc: "引誘教父指認自己！一旦被指認即獨贏全場（不吃美酒）。" },
+        DRIVER: { emoji: "🚗", name: "司機", desc: "保護你右手邊（上一位傳盒給你）的玩家，佢贏你就贏！" },
+        STREET_URCHIN: { emoji: "🧢", name: "街童", desc: "空手而回（或只拿假鑽石），幫小偷掩護！小偷或革命勝即同勝。" },
+        CLEANER: { emoji: "💥", name: cleanNaming ? "直覺拍檯手" : "清道夫", desc: "同屬忠臣陣營；教父指認時可搶先開火，擊中敵對目標即獨贏，誤傷則同歸於盡！" },
+        DIAMOND_LOVER: { emoji: "💍", name: "鑽石情人", desc: "被教父指認即勝，並與全場最多鑽石者（教父追回數 vs 存活首富小偷）共享勝利！" },
+        TRAITOR: { emoji: "🗡️", name: "叛徒", desc: "教父無美酒失手時篡位成為新教父，接管查案並與黨羽同勝！" },
+        MINION: { emoji: "🕶️", name: "叛徒黨羽", desc: "（9人以上登場）輔助叛徒篡位，叛徒教父勝出時同勝。" },
+        REVOLUTIONARY: { emoji: "✊", name: "革命分子", desc: "被指認即高呼 Viva la Revolución！與另一革命者、街童及鑽石最少的存活小偷同勝！" },
+        CROOKED_LAWYER: { emoji: "⚖️", name: "貪污律師", desc: "依首位被指認者決定陣營：捉到小偷→跟忠臣；捉到忠臣/清道夫→跟街童；其他→立即出局！" }
+      };
+      return map[role] || { emoji: "❓", name: role || "未揭曉", desc: "" };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    const SFX = {
+      ctx: null,
+      muted: false,
+      _ensure() {
+        if (this.muted) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        return this.ctx;
+      },
+      play(type) {
+        const ctx = this._ensure();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === "latch") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now); osc.stop(now + 0.11);
+        } else if (type === "diamond") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(1180, now);
+          osc.frequency.exponentialRampToValueAtTime(1760, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now); osc.stop(now + 0.17);
+        } else if (type === "accuse") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.25);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.29);
+        } else if (type === "pow") {
+          osc.type = "square";
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.3);
+          gain.gain.setValueAtTime(0.26, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now); osc.stop(now + 0.33);
+        } else if (type === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = "triangle";
+            o.connect(g); g.connect(ctx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.1);
+            g.gain.setValueAtTime(0.14, now + i * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+            o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.36);
+          });
+        }
+      }
+    };
+
+    let wakeLockSentinel = null;
+    async function requestWakeLock() {
+      if (!("wakeLock" in navigator)) return;
+      try { wakeLockSentinel = await navigator.wakeLock.request("screen"); } catch (_) {}
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && app.roomCode) requestWakeLock();
+    });
+
+    const app = {
+      ws: null,
+      roomCode: "",
+      playerId: "",
+      playerName: "",
+      isSpectator: false,
+      connected: false,
+      reconnectDelay: CLIENT_CONFIG.RECONNECT_BASE_MS,
+      reconnectTimer: null,
+      pingTimer: null,
+      uiTickTimer: null,
+      state: null,
+      boxOpened: false,
+      gfPocketChoice: 2,
+      pickMode: "TOKEN",
+      selectedToken: null,
+      selectedRealDiamonds: 1,
+      selectedFakeDiamond: false,
+      selectedDiscardToken: null,
+      secretRevealed: false
+    };
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast-bar");
+      el.textContent = msg;
+      el.classList.toggle("error", !!isError);
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function sendWS(payload) {
+      if (!app.ws || app.ws.readyState !== WebSocket.OPEN) {
+        showToast("尚未連線到房間伺服器，正在重連……", true);
+        return false;
+      }
+      app.ws.send(JSON.stringify(payload));
+      return true;
+    }
+
+    function connectToRoom(roomCode, name, isSpectator = false) {
+      const code = String(roomCode || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (!code) { showToast("請輸入有效房間號碼。", true); return; }
+      app.roomCode = code;
+      app.playerName = String(name || "").trim() || "神秘嘉賓";
+      app.isSpectator = !!isSpectator;
+
+      if (!app.playerId) {
+        app.playerId = safeStorage.get("playerId") || (crypto.randomUUID ? crypto.randomUUID() : "p_" + Math.random().toString(36).slice(2, 11));
+        safeStorage.set("playerId", app.playerId);
+      }
+      safeStorage.set("playerName", app.playerName);
+      safeStorage.set("lastRoom", code);
+
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set("room", code);
+        window.history.replaceState({}, "", u.toString());
+      } catch (_) {}
+
+      const pill = document.getElementById("nav-room-pill");
+      document.getElementById("nav-room-code").textContent = code;
+      pill.style.display = "inline-flex";
+
+      requestWakeLock();
+      openWebSocket();
+    }
+
+    function openWebSocket() {
+      if (app.ws) { try { app.ws.close(); } catch (_) {} }
+      clearInterval(app.pingTimer);
+      clearTimeout(app.reconnectTimer);
+
+      if (window.location.protocol === "file:") {
+        showToast("目前以本機檔案開啟，請部署到 Cloudflare Workers 或執行本地伺服器連線開房。", true);
+        render();
+        return;
+      }
+
+      const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+      const wsUrl = `${proto}//${window.location.host}/ws?room=${encodeURIComponent(app.roomCode)}`;
+
+      try {
+        const ws = new WebSocket(wsUrl);
+        app.ws = ws;
+
+        ws.onopen = () => {
+          app.connected = true;
+          app.reconnectDelay = CLIENT_CONFIG.RECONNECT_BASE_MS;
+          sendWS({ type: "JOIN", playerId: app.playerId, name: app.playerName, isSpectator: app.isSpectator });
+          app.pingTimer = setInterval(() => {
+            if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "PING" }));
+          }, CLIENT_CONFIG.PING_INTERVAL_MS);
+        };
+
+        ws.onmessage = (ev) => {
+          let msg;
+          try { msg = JSON.parse(ev.data); } catch (_) { return; }
+          if (msg.type === "PONG") return;
+          if (msg.type === "JOINED") {
+            app.playerId = msg.playerId;
+            safeStorage.set("playerId", app.playerId);
+            if (msg.reconnected) showToast("已自動重連並恢復你的座位與角色！");
+            return;
+          }
+          if (msg.type === "ERROR") {
+            showToast(msg.error || "操作失敗", true);
+            return;
+          }
+          if (msg.type === "STATE") handleNewState(msg.state);
+        };
+
+        ws.onclose = () => {
+          app.connected = false;
+          clearInterval(app.pingTimer);
+          if (app.roomCode) {
+            app.reconnectTimer = setTimeout(() => {
+              app.reconnectDelay = Math.min(CLIENT_CONFIG.MAX_RECONNECT_MS, Math.floor(app.reconnectDelay * 1.5));
+              openWebSocket();
+            }, app.reconnectDelay);
+          }
+          render();
+        };
+
+        ws.onerror = () => { showToast("連線中斷，系統正嘗試自動重連……", true); };
+      } catch (err) {
+        showToast(`無法建立連線：${err.message}`, true);
+      }
+    }
+
+    function handleNewState(newState) {
+      const prevPhase = app.state ? app.state.phase : null;
+      const prevCursor = app.state ? app.state.boxCursor : null;
+      app.state = newState;
+
+      if (prevPhase !== newState.phase || prevCursor !== newState.boxCursor) {
+        app.boxOpened = false;
+        app.selectedToken = null;
+        app.selectedRealDiamonds = 1;
+        app.selectedFakeDiamond = false;
+        app.selectedDiscardToken = null;
+        if (newState.phase === "CLEANER_WINDOW") SFX.play("accuse");
+        if (newState.phase === "SETTLEMENT") SFX.play("win");
+        if (newState.phase === "PASSING_BOX" && newState.privateView?.cigarBox) SFX.play("latch");
+      }
+      render();
+      refreshOpenDialogs();
+    }
+
+    async function createRoomAndJoin(name, isSpectator) {
+      if (window.location.protocol === "file:") {
+        showToast("本機檔案模式未能呼叫 Worker API；請先點擊「📦 下載部署包」並部署到 Cloudflare Workers。", true);
+        return;
+      }
+      try {
+        const resp = await fetch("/api/create-room", { method: "POST" });
+        const data = await resp.json();
+        if (!data.ok || !data.roomCode) throw new Error(data.error || "無法建立房間");
+        connectToRoom(data.roomCode, name, isSpectator);
+      } catch (err) {
+        showToast(`開房失敗：${err.message}`, true);
+      }
+    }
+
+    function getLiveRemainingSeconds(timer) {
+      if (!timer) return 0;
+      if (!timer.running) return Math.max(0, timer.remainingSec);
+      return Math.max(0, timer.remainingSec - Math.floor((Date.now() - timer.updatedAt) / 1000));
+    }
+
+    function formatTime(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    function isHost() {
+      return app.state && app.state.hostId === app.playerId;
+    }
+
+    function render() {
+      const root = document.getElementById("app-root");
+      if (!app.state) {
+        root.innerHTML = renderWelcomeScreen();
+        bindWelcomeEvents();
+        return;
+      }
+      const s = app.state;
+      let html = "";
+      if (!app.connected) {
+        html += `<div class="tarot-card" style="border-color:#F87171;margin-bottom:14px;padding:12px;text-align:center;">⚠️ 與哈瓦那伺服器暫時失聯，正自動重連中……</div>`;
+      }
+      if (s.phase === "LOBBY") html += renderLobby(s);
+      else if (s.phase === "GODFATHER_SETUP") html += renderGodfatherSetup(s);
+      else if (s.phase === "PASSING_BOX") html += renderPassingBox(s);
+      else if (s.phase === "SETTLEMENT") html += renderSettlement(s);
+      else html += renderInvestigation(s);
+
+      root.innerHTML = html;
+      bindPhaseEvents(s);
+    }
+
+    function renderWelcomeScreen() {
+      const savedName = escapeHtml(safeStorage.get("playerName") || "");
+      const urlRoom = (() => {
+        try { return new URL(window.location.href).searchParams.get("room") || ""; } catch (_) { return ""; }
+      })();
+      const initialRoom = escapeHtml((urlRoom || safeStorage.get("lastRoom") || "").toUpperCase());
+
+      return `
+        <section class="phase-banner">
+          <h1 class="phase-title">1955 哈瓦那・午夜雪茄盒</h1>
+          <p class="phase-sub">教父的 15 顆鑽石暗藏於雪茄盒底。輪流傳盒、秘密抉擇、當面博弈——支援 5–16 人基礎版與《革命》全擴充</p>
+        </section>
+        <div class="grid-2">
+          <div class="tarot-card">
+            <h2 class="serif" style="margin-top:0;color:var(--accent-brass);">🚪 進入俱樂部</h2>
+            <div class="field">
+              <label for="inp-name">你的代號／名字</label>
+              <input id="inp-name" class="input" type="text" maxlength="18" placeholder="例如：阿明 / Don Vito" value="${savedName}">
+            </div>
+            <div class="field">
+              <label for="inp-room">房間號碼（加入現有房間時填寫）</label>
+              <input id="inp-room" class="input" type="text" maxlength="8" placeholder="例如：A7K2" value="${initialRoom}" style="text-transform:uppercase;letter-spacing:0.15em;font-weight:700;">
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;cursor:pointer;font-size:0.9rem;color:var(--text-muted);">
+              <input type="checkbox" id="chk-spectator" style="width:18px;height:18px;">
+              <span>以「大螢幕投影／旁觀模式」進入（不佔座位）</span>
+            </label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-brass" id="btn-create-room" style="flex:1;">✨ 開新房間</button>
+              <button type="button" class="btn btn-teal" id="btn-join-room" style="flex:1;">🔑 加入房間</button>
+            </div>
+          </div>
+          <div class="tarot-card">
+            <h2 class="serif" style="margin-top:0;color:var(--accent-brass);">🎲 遊戲特色一覽</h2>
+            <ul style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:8px;color:var(--text-primary);font-size:0.93rem;">
+              <li><strong>手機私密傳盒</strong>：免實體配件，系統按順時針將電子雪茄盒送到每位團友手機上，自動記錄「收盒／傳盒記憶」。</li>
+              <li><strong>完整收錄基礎版 +《革命》擴充</strong>：忠臣、臥底、司機、街童、清道夫、鑽石情人、叛徒與黨羽、革命分子、貪污律師、假鑽石一應俱全。</li>
+              <li><strong>大螢幕同步投影</strong>：可額外用平板／電腦以旁觀模式開房投影圓桌座位、美酒剩餘數與即時戰況。</li>
+              <li><strong>防偷睇設計</strong>：盤問階段點按「私密身份卡」先會顯示身份與盒內記憶，再按即隱藏。</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindWelcomeEvents() {
+      const getInputs = () => ({
+        name: document.getElementById("inp-name")?.value || "",
+        room: document.getElementById("inp-room")?.value || "",
+        isSpec: !!document.getElementById("chk-spectator")?.checked
+      });
+      document.getElementById("btn-create-room")?.addEventListener("click", () => {
+        const { name, isSpec } = getInputs();
+        createRoomAndJoin(name, isSpec);
+      });
+      document.getElementById("btn-join-room")?.addEventListener("click", () => {
+        const { name, room, isSpec } = getInputs();
+        connectToRoom(room, name, isSpec);
+      });
+    }
+
+    function renderLobby(s) {
+      const activePlayers = s.players.filter(p => !p.isSpectator);
+      const specs = s.players.filter(p => p.isSpectator);
+      const host = isHost();
+      const clean = !!s.settings.fellowshipCleanNaming;
+
+      const seatListHtml = activePlayers.map((p, idx) => {
+        const isGf = s.godfatherId === p.id;
+        return `
+          <div class="seat-card ${p.id === app.playerId ? "me" : ""} ${isGf ? "boss" : ""}">
+            <div class="seat-header">
+              <span class="seat-num">座位 ${idx + 1}</span>
+              <span style="font-size:0.75rem;color:${p.connected ? "#2DD4BF" : "#F87171"};">${p.connected ? "● 在線" : "○ 離線"}</span>
+            </div>
+            <div class="seat-name">${escapeHtml(p.name)}</div>
+            <div class="badge-row">
+              ${p.id === s.hostId ? `<span class="badge badge-violet">🛠️ 房主</span>` : ""}
+              ${isGf ? `<span class="badge badge-brass">🎩 指定${clean ? "大老" : "教父"}</span>` : ""}
+            </div>
+            ${host ? `
+              <div style="display:flex;gap:4px;margin-top:6px;">
+                <button type="button" class="btn btn-sm" data-move-seat="${p.id}" data-delta="-1" title="往前移">◀</button>
+                <button type="button" class="btn btn-sm" data-move-seat="${p.id}" data-delta="1" title="往後移">▶</button>
+                <button type="button" class="btn btn-sm ${isGf ? "btn-brass" : ""}" data-pick-gf="${p.id}" title="指定為教父">🎩</button>
+                ${p.id !== app.playerId ? `<button type="button" class="btn btn-sm btn-crimson" data-remove-player="${p.id}" title="移除">✕</button>` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const activeExpBadges = [];
+      if (s.settings.feltBagEnabled) activeExpBadges.push("👝 首家黑絨布袋");
+      if (s.settings.useCleaner) activeExpBadges.push("💥 清道夫");
+      if (s.settings.useDiamondLover) activeExpBadges.push("💍 鑽石情人");
+      if (s.settings.useTraitor) activeExpBadges.push("🗡️ 叛徒與黨羽（0美酒）");
+      if (s.settings.revolutionariesCount > 0) activeExpBadges.push(`✊ 革命分子 ×${s.settings.revolutionariesCount}`);
+      if (s.settings.useCrookedLawyer) activeExpBadges.push("⚖️ 貪污律師");
+      if (s.settings.useFakeDiamond) activeExpBadges.push("💚 假鑽石");
+
+      return `
+        <section class="phase-banner">
+          <h1 class="phase-title">哈瓦那等候室・房號 ${escapeHtml(s.roomCode)}</h1>
+          <p class="phase-sub">請按實際圍坐順序（順時針）排列座位，以便雪茄盒與司機規則對準右手邊鄰座</p>
+        </section>
+        <div class="grid-2">
+          <div class="tarot-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <h2 class="serif" style="margin:0;color:var(--accent-brass);">🪑 圓桌座位（${activePlayers.length} / 16 人）</h2>
+              <button type="button" class="btn btn-sm" id="btn-lobby-qr">📱 顯示入房 QR</button>
+            </div>
+            <div class="seat-grid">${seatListHtml || `<p style="color:var(--text-muted);">等待團友加入……</p>`}</div>
+            ${specs.length ? `<p style="margin-top:12px;font-size:0.84rem;color:var(--text-muted);">📺 大螢幕／旁觀者：${specs.map(x => escapeHtml(x.name)).join("、")}</p>` : ""}
+          </div>
+          <div class="tarot-card">
+            <h2 class="serif" style="margin-top:0;color:var(--accent-brass);">🃏 本局規則配置</h2>
+            <div class="badge-row" style="margin-bottom:14px;">
+              ${activeExpBadges.length ? activeExpBadges.map(b => `<span class="badge badge-brass">${b}</span>`).join("") : `<span class="badge">經典基礎版</span>`}
+            </div>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0;">
+              人數需求：最少 <strong>5 人</strong>（推薦 6–12 人，最多支援 16 人）。房主可點右上「⚙️ 設定/題庫」一鍵套用《革命》擴充組合。
+            </p>
+            ${host ? `
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+                <button type="button" class="btn btn-brass" id="btn-start-game" ${activePlayers.length < 5 ? "disabled" : ""}>
+                  🎩 開始第 ${s.roundNumber + 1} 局（${activePlayers.length < 5 ? `仲差 ${5 - activePlayers.length} 人` : "開盒派鑽！"}）
+                </button>
+                <button type="button" class="btn" id="btn-open-settings-inline">⚙️ 調整擴充角色與預設包</button>
+              </div>
+            ` : `
+              <div style="padding:14px;border-radius:12px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.28);text-align:center;color:var(--accent-brass);font-weight:700;">
+                ⏳ 等待房主確認座位並開始遊戲……
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGodfatherSetup(s) {
+      const isGf = app.playerId === s.godfatherId || isHost();
+      const gfSeat = s.seats.find(x => x.id === s.godfatherId);
+      const clean = !!s.settings.fellowshipCleanNaming;
+      const bossTitle = clean ? "家族大老" : "教父";
+
+      return `
+        <section class="phase-banner">
+          <h1 class="phase-title">🎩 ${bossTitle}暗藏鑽石中</h1>
+          <p class="phase-sub">本局由 <strong>${escapeHtml(gfSeat?.name || "")}</strong> 擔任${bossTitle}，正決定從 ${s.totalDiamonds} 顆鑽石中暗藏 0–5 顆於口袋</p>
+        </section>
+        <div class="grid-2">
+          <div class="tarot-card">
+            ${isGf ? `
+              <div class="cigar-vault">
+                <h2 class="serif" style="margin-top:0;color:var(--accent-brass);">💼 你的私密決定（切勿讓人看到螢幕）</h2>
+                <p style="font-size:0.9rem;color:var(--text-muted);">
+                  雪茄盒原本有 <strong class="tabular">${s.totalDiamonds}</strong> 顆鑽石。你可以先收起 <strong>0 至 5 顆</strong>，剩餘的鑽石連同角色籌碼將按順時針傳下去。
+                </p>
+                <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0;">
+                  <button type="button" class="btn" id="btn-gf-minus">➖</button>
+                  <div style="text-align:center;">
+                    <div style="font-size:2.4rem;font-weight:900;color:var(--accent-brass);" class="tabular" id="gf-pocket-num">${app.gfPocketChoice}</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">暗藏口袋（盒內將剩 ${s.totalDiamonds - app.gfPocketChoice} 顆）</div>
+                  </div>
+                  <button type="button" class="btn" id="btn-gf-plus">➕</button>
+                </div>
+                <button type="button" class="btn btn-brass" id="btn-gf-lock" style="width:100%;">🔒 封好雪茄盒・傳給首位成員</button>
+              </div>
+            ` : `
+              <div style="text-align:center;padding:32px 14px;">
+                <div style="font-size:3rem;margin-bottom:10px;">💼💎</div>
+                <h2 class="serif" style="color:var(--accent-brass);margin:0 0 8px;">${escapeHtml(gfSeat?.name || "")} 正在檢查雪茄盒……</h2>
+                <p style="color:var(--text-muted);margin:0;">請各位保持鎮定，等待雪茄盒按順時針傳遞到你的手機。</p>
+              </div>
+            `}
+          </div>
+          <div class="tarot-card">
+            <h3 class="serif" style="margin-top:0;color:var(--accent-brass);">🪑 順時針傳盒順序</h3>
+            ${renderSeatGrid(s)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPassingBox(s) {
+      const box = s.privateView?.cigarBox;
+      const holder = s.seats[s.boxCursor];
+      const clean = !!s.settings.fellowshipCleanNaming;
+
+      let leftPanel = "";
+      if (box) {
+        if (!app.boxOpened) {
+          leftPanel = `
+            <div class="cigar-vault">
+              <div class="cigar-lid-cover">
+                <div style="font-size:3rem;margin-bottom:8px;">📦✨</div>
+                <h2 class="serif" style="color:var(--accent-brass);margin:0 0 8px;">雪茄盒已傳到你手中！</h2>
+                <p style="color:var(--text-muted);margin:0 0 18px;">請確認身旁無人偷看手機螢幕，然後打開暗格。</p>
+                <button type="button" class="btn btn-brass" id="btn-open-box" style="width:100%;max-width:300px;">🔓 打開雪茄盒暗格</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const availTokens = box.tokens.filter((t, idx) => {
+            if (!app.selectedDiscardToken) return true;
+            return idx !== box.tokens.indexOf(app.selectedDiscardToken);
+          });
+          const isEmpty = box.diamonds === 0 && !box.hasFakeDiamond && availTokens.length === 0;
+          const canTakeNothing = isEmpty || box.isLastPlayer;
+
+          const diamondGems = Array.from({ length: box.diamonds }, () => `<span class="diamond-gem">💎</span>`).join("");
+          const fakeGem = box.hasFakeDiamond ? `<span class="diamond-gem fake" title="假鑽石">💚</span>` : "";
+
+          const tokenCounts = {};
+          for (const t of availTokens) tokenCounts[t] = (tokenCounts[t] || 0) + 1;
+          const uniqueTokens = Object.keys(tokenCounts);
+
+          const rawCounts = {};
+          for (const t of box.tokens) rawCounts[t] = (rawCounts[t] || 0) + 1;
+          const rawUnique = Object.keys(rawCounts);
+
+          leftPanel = `
+            <div class="cigar-vault">
+              <h2 class="serif" style="margin:0 0 8px;color:var(--accent-brass);">💎 盒內現況（請牢記於心！）</h2>
+              <div class="diamond-tray">
+                ${diamondGems || ""}${fakeGem || ""}
+                ${(!diamondGems && !fakeGem) ? `<span style="color:var(--text-muted);font-size:0.9rem;">（盒內已無鑽石）</span>` : ""}
+              </div>
+              <p style="margin:0 0 12px;font-size:0.86rem;color:var(--text-muted);">
+                真鑽石：<strong class="tabular" style="color:var(--text-primary);">${box.diamonds}</strong> 顆
+                ${box.hasFakeDiamond ? `｜ <strong style="color:#4ADE80;">含 1 顆假鑽石 💚</strong>` : ""}
+                ｜ 剩餘角色籌碼：<strong class="tabular" style="color:var(--text-primary);">${availTokens.length}</strong> 枚
+              </p>
+
+              ${box.isFirstPlayer && box.feltBagEnabled && box.tokens.length > 0 ? `
+                <div style="padding:12px;border-radius:12px;background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.45);margin-bottom:14px;">
+                  <div style="font-weight:700;color:#DDD6FE;margin-bottom:6px;">👝 首家特權：黑絨布袋（可選）</div>
+                  <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">你可以先秘密將 1 枚角色籌碼放入黑袋棄置（不可棄鑽石），再作自己的選擇：</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <button type="button" class="btn btn-sm ${!app.selectedDiscardToken ? "btn-host" : ""}" data-discard-token="">不棄置</button>
+                    ${rawUnique.map(t => {
+                      const m = getRoleMeta(t, clean);
+                      return `<button type="button" class="btn btn-sm ${app.selectedDiscardToken === t ? "btn-host" : ""}" data-discard-token="${t}">${m.emoji} ${m.name}</button>`;
+                    }).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
+              <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm ${app.pickMode === "TOKEN" ? "btn-brass" : ""}" data-pick-mode="TOKEN" ${uniqueTokens.length === 0 ? "disabled" : ""}>🪙 揀角色籌碼</button>
+                <button type="button" class="btn btn-sm ${app.pickMode === "DIAMONDS" ? "btn-brass" : ""}" data-pick-mode="DIAMONDS" ${(box.diamonds === 0 && !box.hasFakeDiamond) ? "disabled" : ""}>💎 偷取鑽石</button>
+                ${canTakeNothing ? `<button type="button" class="btn btn-sm ${app.pickMode === "NOTHING" ? "btn-brass" : ""}" data-pick-mode="NOTHING">🧢 空手做街童</button>` : ""}
+              </div>
+
+              ${app.pickMode === "TOKEN" && uniqueTokens.length > 0 ? `
+                <div class="token-grid">
+                  ${uniqueTokens.map(t => {
+                    const m = getRoleMeta(t, clean);
+                    return `
+                      <button type="button" class="token-chip ${app.selectedToken === t ? "selected" : ""}" data-select-token="${t}">
+                        <span style="font-weight:900;">${m.emoji} ${m.name} ${tokenCounts[t] > 1 ? `×${tokenCounts[t]}` : ""}</span>
+                        <span style="font-size:0.75rem;color:var(--text-muted);">${m.desc}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              ` : ""}
+
+              ${app.pickMode === "DIAMONDS" ? `
+                <div style="padding:12px;border-radius:12px;background:rgba(14,16,22,0.55);border:1px solid rgba(212,175,55,0.28);">
+                  ${box.diamonds > 0 ? `
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+                      <span>偷取真鑽石數量：</span>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <button type="button" class="btn btn-sm" id="btn-d-minus">➖</button>
+                        <strong class="tabular" style="font-size:1.5rem;color:var(--accent-brass);min-width:28px;text-align:center;">${app.selectedRealDiamonds}</strong>
+                        <button type="button" class="btn btn-sm" id="btn-d-plus">➕</button>
+                      </div>
+                    </div>
+                  ` : ""}
+                  ${box.hasFakeDiamond ? `
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px;border-radius:8px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);">
+                      <input type="checkbox" id="chk-take-fake" ${app.selectedFakeDiamond ? "checked" : ""} style="width:18px;height:18px;">
+                      <span>💚 同時拿取「假鑽石」（只拿假鑽＝街童；配真鑽＝小偷，被抓第一次可亮假鑽保命！）</span>
+                    </label>
+                  ` : ""}
+                </div>
+              ` : ""}
+
+              ${app.pickMode === "NOTHING" ? `
+                <div style="padding:14px;border-radius:12px;background:rgba(45,212,191,0.1);border:1px solid rgba(45,212,191,0.35);font-size:0.9rem;">
+                  🧢 <strong>成為街童</strong>：${isEmpty ? "雪茄盒已空空如也，你自動成為街童！" : "身為最後一位成員，你可選擇空手而回成為街童！"} 記得合上盒時裝作有拿東西，在盤問時幫小偷吸引火力！
+                </div>
+              ` : ""}
+
+              <button type="button" class="btn btn-brass" id="btn-confirm-pick" style="width:100%;margin-top:16px;">✅ 確認收進口袋・傳給下一位</button>
+            </div>
+          `;
+        }
+      } else {
+        leftPanel = `
+          <div class="tarot-card" style="text-align:center;padding:28px 16px;">
+            <div style="font-size:2.8rem;margin-bottom:8px;">📦➡️</div>
+            <h2 class="serif" style="color:var(--accent-brass);margin:0 0 8px;">雪茄盒正在 <strong>${escapeHtml(holder?.name || "")}</strong> 手中</h2>
+            <p style="color:var(--text-muted);margin:0 0 16px;">進度：第 <strong class="tabular">${s.boxCursor}</strong> / ${s.seats.length - 1} 位成員正在秘密挑選……</p>
+            ${renderMySecretCard(s)}
+          </div>
+        `;
+      }
+
+      return `
+        <section class="phase-banner">
+          <h1 class="phase-title">📦 順時針傳遞雪茄盒</h1>
+          <p class="phase-sub">雪茄盒正由 <strong>${escapeHtml(holder?.name || "")}</strong> 檢視中（切勿互相窺看手機）</p>
+        </section>
+        <div class="grid-2">
+          <div>${leftPanel}</div>
+          <div class="tarot-card">
+            <h3 class="serif" style="margin-top:0;color:var(--accent-brass);">🪑 哈瓦那圓桌狀態</h3>
+            ${renderSeatGrid(s)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInvestigation(s) {
+      const clean = !!s.settings.fellowshipCleanNaming;
+      const boss = s.seats.find(x => x.id === s.activeBossId);
+      const isBoss = app.playerId === s.activeBossId;
+      const bossIntel = s.privateView?.bossIntel;
+      const remSec = getLiveRemainingSeconds(s.timer);
+
+      let dramaBanner = "";
+      if (s.phase === "CLEANER_WINDOW" && s.pendingAccusation) {
+        const leftSec = (Math.max(0, s.pendingAccusation.expiresAt - Date.now()) / 1000).toFixed(1);
+        dramaBanner = `
+          <div class="cleaner-alert">
+            <h2 class="serif" style="margin:0 0 6px;color:#FCA5A5;">🔫 清道夫反應視窗（<span id="cleaner-countdown" class="tabular">${leftSec}</span>s）</h2>
+            <p style="margin:0 0 12px;">教父已喝令 <strong>${escapeHtml(s.pendingAccusation.targetName)}</strong> 清空口袋！揭曉前一刻，潛伏的清道夫是否要開火？</p>
+            ${s.pendingAccusation.canShoot ? `
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-crimson" id="btn-cleaner-shoot">💥 開火！（POW!）</button>
+                <button type="button" class="btn" id="btn-cleaner-hold">🤫 按兵不動</button>
+              </div>
+            ` : isHost() ? `
+              <button type="button" class="btn btn-sm" id="btn-cleaner-skip">⏭️ 房主略過倒數立即揭曉</button>
+            ` : `<span style="color:var(--text-muted);font-size:0.86rem;">全場屏息以待……</span>`}
+          </div>
+        `;
+      } else if (s.phase === "DIAMOND_LOVER_TIE" && s.diamondLoverTie) {
+        dramaBanner = `
+          <div class="cleaner-alert" style="border-color:var(--accent-brass);background:rgba(212,175,55,0.14);">
+            <h2 class="serif" style="margin:0 0 6px;color:var(--accent-brass);">💍 鑽石情人傾心擇偶！</h2>
+            <p style="margin:0 0 12px;">全場最多鑽石出現同分！請 <strong>${escapeHtml(s.diamondLoverTie.loverName)}</strong> 選擇一位共享勝利：</p>
+            ${s.diamondLoverTie.canChoose ? `
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                ${s.diamondLoverTie.candidates.map(c => `
+                  <button type="button" class="btn btn-brass" data-lover-pick="${c.id}">
+                    ${c.isBoss ? "🎩" : "💎"} ${escapeHtml(c.name)}（${c.diamonds} 顆）
+                  </button>
+                `).join("")}
+              </div>
+            ` : `<span style="color:var(--text-muted);">等待鑽石情人作出抉擇……</span>`}
+          </div>
+        `;
+      }
+
+      const wineName = clean ? "特飲寬恕券" : "美酒";
+      const bossName = s.isTraitorBoss ? "新教父（叛徒）" : (clean ? "家族大老" : "教父");
+
+      return `
+        <section class="phase-banner">
+          <h1 class="phase-title">🔍 家族盤問會・${bossName}：${escapeHtml(boss?.name || "")}</h1>
+          <p class="phase-sub">自由盤問各人「收盒見過乜、傳盒剩幾多」——揪出破綻並下令「清空口袋！」</p>
+        </section>
+        ${dramaBanner}
+        <div class="hud-strip">
+          <div class="hud-box">
+            <div class="hud-label">⏱️ 盤問計時</div>
+            <div class="hud-value" id="hud-timer">${formatTime(remSec)}</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">💎 已追回鑽石</div>
+            <div class="hud-value">${s.recoveredDiamonds}</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">🥃 剩餘${wineName}</div>
+            <div class="hud-value">${s.jokersRemaining} / ${s.jokersInitial}</div>
+          </div>
+          ${bossIntel ? `
+            <div class="hud-box" style="border-color:var(--accent-teal);">
+              <div class="hud-label">🔒 仍失竊鑽石（僅${bossName}可見）</div>
+              <div class="hud-value" style="color:var(--accent-teal);">${bossIntel.missingDiamonds} 顆</div>
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="grid-2">
+          <div class="tarot-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <h2 class="serif" style="margin:0;color:var(--accent-brass);">🪑 圓桌成員</h2>
+              ${(isBoss || isHost()) && s.phase === "INVESTIGATION" ? `
+                <button type="button" class="btn btn-sm" id="btn-toggle-timer">${s.timer.running ? "⏸️ 暫停計時" : "▶️ 繼續計時"}</button>
+              ` : ""}
+            </div>
+            ${renderSeatGrid(s, (isBoss || isHost()) && s.phase === "INVESTIGATION")}
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            ${bossIntel ? `
+              <div class="tarot-card" style="border-color:var(--accent-teal);">
+                <h3 class="serif" style="margin-top:0;color:var(--accent-teal);">💼 ${bossName}機密情報</h3>
+                <ul style="margin:0;padding-left:18px;font-size:0.9rem;display:flex;flex-direction:column;gap:5px;">
+                  <li>開局暗藏口袋：<strong class="tabular">${bossIntel.godfatherPocketed}</strong> 顆</li>
+                  <li>傳回盒內剩餘真鑽：<strong class="tabular">${bossIntel.boxDiamondsReturned}</strong> 顆 ${bossIntel.boxHasFakeDiamondReturned ? "（含假鑽石 💚）" : ""}</li>
+                  <li>傳回盒內剩餘籌碼：${bossIntel.boxTokensReturned.length ? bossIntel.boxTokensReturned.map(t => getRoleMeta(t, clean).emoji + getRoleMeta(t, clean).name).join("、") : "無"}</li>
+                  <li>尚欠失竊真鑽：<strong class="tabular" style="color:#F87171;">${bossIntel.missingDiamonds}</strong> 顆</li>
+                </ul>
+              </div>
+            ` : ""}
+            ${renderMySecretCard(s)}
+            <div class="tarot-card">
+              <h3 class="serif" style="margin-top:0;color:var(--accent-brass);">📜 哈瓦那紀錄</h3>
+              <div class="log-list">
+                ${s.logs.slice().reverse().map(l => `<div class="log-item ${l.type || ""}">${escapeHtml(l.text)}</div>`).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMySecretCard(s) {
+      const my = s.privateView?.myData;
+      if (!my || !my.role) return "";
+      const clean = !!s.settings.fellowshipCleanNaming;
+      const meta = getRoleMeta(my.role, clean);
+
+      const memBefore = my.boxMemoryBefore
+        ? `真鑽 ${my.boxMemoryBefore.diamonds} 顆${my.boxMemoryBefore.hasFakeDiamond ? "+假鑽" : ""}｜籌碼：${my.boxMemoryBefore.tokens.map(t => getRoleMeta(t, clean).name).join("、") || "無"}`
+        : "—";
+      const memAfter = my.boxMemoryAfter
+        ? `真鑽 ${my.boxMemoryAfter.diamonds} 顆${my.boxMemoryAfter.hasFakeDiamond ? "+假鑽" : ""}｜籌碼：${my.boxMemoryAfter.tokens.map(t => getRoleMeta(t, clean).name).join("、") || "無"}`
+        : "—";
+
+      return `
+        <div class="secret-hold-card" id="secret-hold-card" tabindex="0" role="button" aria-pressed="${app.secretRevealed}">
+          <div style="font-weight:900;color:var(--accent-teal);">👁️ 我的私密身份卡（點按切換顯示／防偷睇）</div>
+          ${app.secretRevealed ? `
+            <div class="secret-content">
+              <div style="font-size:1.25rem;font-weight:900;color:var(--accent-brass);margin-bottom:4px;">
+                ${meta.emoji} ${meta.name}
+                ${my.realDiamonds > 0 ? `<span class="badge badge-brass">💎 ×${my.realDiamonds}</span>` : ""}
+                ${my.hasFakeDiamond ? `<span class="badge badge-teal">💚 假鑽石${my.usedFakeDiamond ? "（已亮出）" : ""}</span>` : ""}
+              </div>
+              <p style="margin:0 0 8px;font-size:0.86rem;color:var(--text-muted);">${meta.desc}</p>
+              ${my.feltBagDiscarded ? `<p style="margin:0 0 6px;font-size:0.84rem;color:#DDD6FE;">👝 你放入黑絨布袋的籌碼：<strong>${getRoleMeta(my.feltBagDiscarded, clean).name}</strong></p>` : ""}
+              ${my.lawyerAlliance ? `<p style="margin:0 0 6px;font-size:0.84rem;color:#F5DF96;">⚖️ 你目前的律師陣營：<strong>${my.lawyerAlliance === "LOYAL" ? "忠臣陣營" : my.lawyerAlliance === "URCHIN" ? "街童／盜賊陣營" : "已出局"}</strong></p>` : ""}
+              ${my.role !== "GODFATHER" ? `
+                <div style="font-size:0.8rem;color:var(--text-muted);background:rgba(0,0,0,0.28);padding:8px;border-radius:8px;">
+                  <div>📥 收盒見到：${escapeHtml(memBefore)}</div>
+                  <div>📤 傳盒剩餘：${escapeHtml(memAfter)}</div>
+                </div>
+              ` : ""}
+            </div>
+          ` : `
+            <div style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;">點擊此卡檢視你的身份、鑽石數與收盒記憶（再點即隱藏）</div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderSeatGrid(s, allowAccuse = false) {
+      const clean = !!s.settings.fellowshipCleanNaming;
+      const n = s.seats.length;
+      return `
+        <div class="seat-grid">
+          ${s.seats.map((seat, idx) => {
+            const canAccuse = allowAccuse &&
+              seat.id !== s.activeBossId &&
+              !seat.eliminated &&
+              !seat.hasJoker &&
+              (!seat.revealed || seat.usedFakeDiamond);
+            const rightSeat = s.seats[(idx - 1 + n) % n];
+            const pubMeta = seat.publicRole ? getRoleMeta(seat.publicRole, clean) : null;
+
+            return `
+              <div class="seat-card ${seat.hasBox ? "has-box" : ""} ${seat.isActiveBoss ? "boss" : ""} ${seat.eliminated ? "eliminated" : ""} ${seat.id === app.playerId ? "me" : ""}">
+                <div class="seat-header">
+                  <span class="seat-num">#${idx + 1}</span>
+                  <span style="font-size:0.74rem;color:var(--text-muted);">右鄰：${escapeHtml(rightSeat?.name || "")}</span>
+                </div>
+                <div class="seat-name">${escapeHtml(seat.name)}</div>
+                <div class="badge-row">
+                  ${seat.isActiveBoss ? `<span class="badge badge-brass">${s.isTraitorBoss ? "👑 新教父" : "🎩 教父"}</span>` : ""}
+                  ${seat.hasBox ? `<span class="badge badge-brass">📦 持盒中</span>` : ""}
+                  ${seat.hasJoker ? `<span class="badge badge-teal">🥃 已證清白</span>` : ""}
+                  ${seat.usedFakeDiamond ? `<span class="badge badge-teal">💚 亮過假鑽</span>` : ""}
+                  ${seat.eliminated ? `<span class="badge badge-crimson">🚫 出局禁言</span>` : ""}
+                  ${pubMeta && !seat.isActiveBoss ? `<span class="badge badge-violet">${pubMeta.emoji} ${pubMeta.name}${seat.publicRealDiamonds ? ` (${seat.publicRealDiamonds}💎)` : ""}</span>` : ""}
+                </div>
+                ${canAccuse ? `
+                  <button type="button" class="btn btn-sm btn-crimson" data-accuse="${seat.id}" style="margin-top:6px;">
+                    👉 清空口袋！
+                  </button>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderSettlement(s) {
+      const clean = !!s.settings.fellowshipCleanNaming;
+      const st = s.settlement || { headline: "本局結束", summary: "", winnerIds: [] };
+      const winners = new Set(st.winnerIds || []);
+      const host = isHost();
+
+      return `
+        <section class="phase-banner">
+          <h1 class="phase-title">${escapeHtml(st.headline)}</h1>
+          <p class="phase-sub">${escapeHtml(st.summary)}</p>
+        </section>
+        <div class="tarot-card" style="margin-bottom:18px;text-align:center;">
+          <h2 class="serif" style="margin-top:0;color:var(--accent-brass);">🏆 勝出名單</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0;">
+            ${s.seats.filter(x => winners.has(x.id)).map(w => {
+              const m = getRoleMeta(w.publicRole, clean);
+              return `<span class="badge badge-brass" style="font-size:1rem;padding:8px 14px;">🏆 ${escapeHtml(w.name)}（${m.emoji} ${m.name}）</span>`;
+            }).join("") || `<span style="color:var(--text-muted);">本局無指定勝者</span>`}
+          </div>
+          ${s.feltBagDiscarded ? `<p style="font-size:0.88rem;color:#DDD6FE;">👝 首家放入黑絨布袋的籌碼：<strong>${getRoleMeta(s.feltBagDiscarded, clean).emoji} ${getRoleMeta(s.feltBagDiscarded, clean).name}</strong></p>` : ""}
+          ${s.crookedLawyerAlliance ? `<p style="font-size:0.88rem;color:var(--text-muted);">⚖️ 貪污律師最終陣營：<strong>${s.crookedLawyerAlliance === "LOYAL" ? "忠臣陣營" : s.crookedLawyerAlliance === "URCHIN" ? "街童／盜賊陣營" : "首輪出局"}</strong></p>` : ""}
+          ${host ? `
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+              <button type="button" class="btn btn-brass" id="btn-next-round">🔄 原班人馬開下一局</button>
+            </div>
+          ` : `<p style="color:var(--text-muted);font-size:0.88rem;">等待房主開啟下一局……</p>`}
+        </div>
+        <div class="tarot-card" style="overflow-x:auto;">
+          <h3 class="serif" style="margin-top:0;color:var(--accent-brass);">📋 全場真相大公開（座位順時針）</h3>
+          <table class="audit-table">
+            <thead>
+              <tr><th>座位</th><th>玩家</th><th>最終身份</th><th>鑽石／道具</th><th>收盒見到</th><th>結果</th></tr>
+            </thead>
+            <tbody>
+              ${s.seats.map((seat, idx) => {
+                const m = getRoleMeta(seat.publicRole, clean);
+                const mem = seat.publicBoxMemoryBefore
+                  ? `${seat.publicBoxMemoryBefore.diamonds}💎 / ${seat.publicBoxMemoryBefore.tokens.length}籌碼`
+                  : (seat.isGodfather ? `開局暗藏 ${s.privateView?.bossIntel?.godfatherPocketed ?? "?"}💎` : "—");
+                return `
+                  <tr>
+                    <td class="tabular">#${idx + 1}</td>
+                    <td><strong>${escapeHtml(seat.name)}</strong></td>
+                    <td>${m.emoji} ${m.name}</td>
+                    <td class="tabular">${seat.publicRealDiamonds ? `💎 ×${seat.publicRealDiamonds}` : "—"}${seat.publicHasFakeDiamond ? " 💚假鑽" : ""}${seat.hasJoker ? " 🥃美酒" : ""}</td>
+                    <td>${escapeHtml(mem)}</td>
+                    <td>${winners.has(seat.id) ? `<span class="badge badge-teal">🏆 勝出</span>` : `<span style="color:var(--text-muted);">—</span>`}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function bindPhaseEvents(s) {
+      document.getElementById("btn-lobby-qr")?.addEventListener("click", openQrDialog);
+      document.getElementById("btn-open-settings-inline")?.addEventListener("click", openSettingsDialog);
+      document.getElementById("btn-start-game")?.addEventListener("click", () => sendWS({ type: "START_GAME", godfatherId: s.godfatherId }));
+      document.querySelectorAll("[data-move-seat]").forEach(btn => {
+        btn.addEventListener("click", () => sendWS({ type: "MOVE_SEAT", targetId: btn.dataset.moveSeat, delta: Number(btn.dataset.delta) }));
+      });
+      document.querySelectorAll("[data-pick-gf]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.pickGf;
+          sendWS({ type: "UPDATE_SETTINGS", patch: { godfatherId: s.godfatherId === id ? null : id } });
+        });
+      });
+      document.querySelectorAll("[data-remove-player]").forEach(btn => {
+        btn.addEventListener("click", () => sendWS({ type: "REMOVE_PLAYER", targetId: btn.dataset.removePlayer }));
+      });
+
+      document.getElementById("btn-gf-minus")?.addEventListener("click", () => { app.gfPocketChoice = Math.max(0, app.gfPocketChoice - 1); SFX.play("diamond"); render(); });
+      document.getElementById("btn-gf-plus")?.addEventListener("click", () => { app.gfPocketChoice = Math.min(5, app.gfPocketChoice + 1); SFX.play("diamond"); render(); });
+      document.getElementById("btn-gf-lock")?.addEventListener("click", () => { SFX.play("latch"); sendWS({ type: "GODFATHER_LOCK_BOX", pocketCount: app.gfPocketChoice }); });
+
+      document.getElementById("btn-open-box")?.addEventListener("click", () => {
+        app.boxOpened = true;
+        const box = s.privateView?.cigarBox;
+        if (box) {
+          if (box.tokens.length > 0) { app.pickMode = "TOKEN"; app.selectedToken = box.tokens[0]; }
+          else if (box.diamonds > 0 || box.hasFakeDiamond) { app.pickMode = "DIAMONDS"; app.selectedRealDiamonds = Math.min(1, box.diamonds); app.selectedFakeDiamond = box.diamonds === 0 && box.hasFakeDiamond; }
+          else { app.pickMode = "NOTHING"; }
+        }
+        SFX.play("latch");
+        render();
+      });
+
+      document.querySelectorAll("[data-discard-token]").forEach(btn => {
+        btn.addEventListener("click", () => { app.selectedDiscardToken = btn.dataset.discardToken || null; app.selectedToken = null; render(); });
+      });
+      document.querySelectorAll("[data-pick-mode]").forEach(btn => {
+        btn.addEventListener("click", () => { app.pickMode = btn.dataset.pickMode; render(); });
+      });
+      document.querySelectorAll("[data-select-token]").forEach(btn => {
+        btn.addEventListener("click", () => { app.selectedToken = btn.dataset.selectToken; SFX.play("latch"); render(); });
+      });
+      document.getElementById("btn-d-minus")?.addEventListener("click", () => { app.selectedRealDiamonds = Math.max(0, app.selectedRealDiamonds - 1); SFX.play("diamond"); render(); });
+      document.getElementById("btn-d-plus")?.addEventListener("click", () => {
+        const maxD = s.privateView?.cigarBox?.diamonds || 0;
+        app.selectedRealDiamonds = Math.min(maxD, app.selectedRealDiamonds + 1);
+        SFX.play("diamond");
+        render();
+      });
+      document.getElementById("chk-take-fake")?.addEventListener("change", (e) => { app.selectedFakeDiamond = !!e.target.checked; SFX.play("diamond"); });
+      document.getElementById("btn-confirm-pick")?.addEventListener("click", () => {
+        if (app.pickMode === "TOKEN" && !app.selectedToken) { showToast("請先揀選一枚角色籌碼。", true); return; }
+        if (app.pickMode === "DIAMONDS" && app.selectedRealDiamonds === 0 && !app.selectedFakeDiamond) { showToast("請至少拿取 1 顆真鑽石或假鑽石。", true); return; }
+        SFX.play("latch");
+        sendWS({
+          type: "PICK_FROM_BOX",
+          action: app.pickMode,
+          token: app.pickMode === "TOKEN" ? app.selectedToken : null,
+          realDiamonds: app.pickMode === "DIAMONDS" ? app.selectedRealDiamonds : 0,
+          takeFakeDiamond: app.pickMode === "DIAMONDS" ? app.selectedFakeDiamond : false,
+          discardToken: app.selectedDiscardToken || null
+        });
+      });
+
+      const secretCardEl = document.getElementById("secret-hold-card");
+      const toggleSecretCard = () => { app.secretRevealed = !app.secretRevealed; render(); };
+      secretCardEl?.addEventListener("click", toggleSecretCard);
+      secretCardEl?.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSecretCard(); } });
+
+      document.querySelectorAll("[data-accuse]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = s.seats.find(x => x.id === btn.dataset.accuse);
+          if (!window.confirm(`確定要喝令 ${target?.name || "該玩家"}「清空口袋！」嗎？`)) return;
+          SFX.play("accuse");
+          sendWS({ type: "ACCUSE", targetId: btn.dataset.accuse });
+        });
+      });
+      document.getElementById("btn-cleaner-shoot")?.addEventListener("click", () => { SFX.play("pow"); sendWS({ type: "CLEANER_DECIDE", shoot: true }); });
+      document.getElementById("btn-cleaner-hold")?.addEventListener("click", () => sendWS({ type: "CLEANER_DECIDE", shoot: false }));
+      document.getElementById("btn-cleaner-skip")?.addEventListener("click", () => sendWS({ type: "CLEANER_DECIDE", shoot: false }));
+      document.querySelectorAll("[data-lover-pick]").forEach(btn => {
+        btn.addEventListener("click", () => sendWS({ type: "DIAMOND_LOVER_CHOOSE", coWinnerId: btn.dataset.loverPick }));
+      });
+      document.getElementById("btn-toggle-timer")?.addEventListener("click", () => sendWS({ type: "HOST_TOGGLE_TIMER", action: "TOGGLE" }));
+      document.getElementById("btn-next-round")?.addEventListener("click", () => sendWS({ type: "RETURN_TO_LOBBY" }));
+    }
+
+    function openQrDialog() {
+      const dlg = document.getElementById("dlg-qr");
+      const url = window.location.href;
+      document.getElementById("qr-room-pin").textContent = app.roomCode || "尚未開房";
+      document.getElementById("qr-url-text").textContent = url;
+      const box = document.getElementById("qr-container");
+      box.innerHTML = "";
+      if (typeof window.qrcode === "function") {
+        try {
+          const qr = window.qrcode(0, "M");
+          qr.addData(url);
+          qr.make();
+          box.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 2 });
+        } catch (_) {
+          box.innerHTML = `<span style="color:#111;font-weight:700;">房號：${escapeHtml(app.roomCode || "請先開房")}</span>`;
+        }
+      } else {
+        box.innerHTML = `<span style="color:#111;font-weight:700;">請掃描或輸入網址加入</span>`;
+      }
+      dlg.showModal();
+    }
+
+    function openRulesDialog() {
+      const clean = !!(app.state?.settings?.fellowshipCleanNaming);
+      const allRoles = [
+        "GODFATHER", "THIEF", "LOYAL", "AGENT", "DRIVER", "STREET_URCHIN",
+        "CLEANER", "DIAMOND_LOVER", "TRAITOR", "MINION", "REVOLUTIONARY", "CROOKED_LAWYER"
+      ];
+      document.getElementById("rules-content").innerHTML = `
+        <h3 class="serif" style="margin-top:0;color:var(--accent-brass);">🎯 兩階段核心流程</h3>
+        <ol style="padding-left:18px;font-size:0.92rem;display:flex;flex-direction:column;gap:6px;">
+          <li><strong>階段一・雪茄盒暗中傳遞</strong>：教父先暗藏 0–5 顆鑽石，再按順時針將雪茄盒傳給每位玩家。每人必須拿取<strong>任意數量鑽石</strong>或<strong>1 枚角色籌碼</strong>（首家可先用黑絨布袋秘密棄 1 枚角色籌碼；空盒或最後一人可空手做街童）。</li>
+          <li><strong>階段二・家族盤問會</strong>：盒回到教父手中，教父檢查剩餘物後自由提問並喝令可疑者「清空口袋！」。捉到小偷即收回鑽石並淘汰；冤枉好人需奉上 1 瓶美酒賠罪（無美酒即倒台）。</li>
+        </ol>
+        <h3 class="serif" style="color:var(--accent-brass);">🃏 全角色勝利條件</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;">
+          ${allRoles.map(r => {
+            const m = getRoleMeta(r, clean);
+            return `<div style="padding:10px;border-radius:10px;background:var(--bg-surface-alt);border:1px solid rgba(212,175,55,0.22);">
+              <div style="font-weight:900;color:var(--accent-brass);">${m.emoji} ${m.name}</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">${m.desc}</div>
+            </div>`;
+          }).join("")}
+        </div>
+        <h3 class="serif" style="color:var(--accent-brass);">💚 假鑽石特殊規則（革命擴充）</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;">假鑽石可單獨拿取（成為街童）或配真鑽拿取（成為小偷，但不計入財富）。首次被指認時只亮出假鑽石，不會出局、教父不扣美酒、亦不觸發貪污律師鎖定陣營；教父稍後可再次指認！</p>
+      `;
+      document.getElementById("dlg-rules").showModal();
+    }
+
+    function openSettingsDialog() {
+      renderSettingsBody();
+      document.getElementById("dlg-settings").showModal();
+    }
+
+    function renderSettingsBody() {
+      const s = app.state;
+      const cfg = s ? s.settings : {
+        feltBagEnabled: true, useCleaner: false, cleanerKillsExpansionTargets: true,
+        useDiamondLover: false, useTraitor: false, revolutionariesCount: 0,
+        useCrookedLawyer: false, useFakeDiamond: false, fellowshipCleanNaming: false,
+        discussionSec: 300
+      };
+      const editable = !s || (isHost() && s.phase === "LOBBY");
+
+      document.getElementById("settings-content").innerHTML = `
+        <p style="margin-top:0;font-size:0.86rem;color:var(--text-muted);">
+          ${!s ? "開房後即可即時同步給所有團友。" : (editable ? "房主可於等候室即時切換擴充角色包。" : "（僅房主可於等候室修改角色配置）")}
+        </p>
+        <h3 class="serif" style="color:var(--accent-brass);margin:10px 0 8px;">⚡ 一鍵套用推薦配置包</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+          ${CLIENT_CONFIG.DEFAULT_PRESETS.map(p => `
+            <button type="button" class="btn" data-apply-preset="${p.id}" style="justify-content:space-between;text-align:left;" ${editable && s ? "" : "disabled"}>
+              <span><strong>${p.name}</strong><br><small style="color:var(--text-muted);font-weight:400;">${p.desc}</small></span>
+              <span>套用</span>
+            </button>
+          `).join("")}
+        </div>
+        <h3 class="serif" style="color:var(--accent-brass);margin:14px 0 8px;">🧩 自訂細項開關</h3>
+        ${renderToggleRow("feltBagEnabled", "👝 首家黑絨布袋", "首位玩家可先秘密棄置 1 枚角色籌碼", cfg.feltBagEnabled, editable && !!s)}
+        ${renderToggleRow("useCleaner", "💥 清道夫（基礎變體）", "取代 1 名忠臣；指認時有 6.5 秒開火狙擊窗", cfg.useCleaner, editable && !!s)}
+        ${renderToggleRow("useDiamondLover", "💍 鑽石情人（革命擴充）", "取代 1 名忠臣；被指認即與首富同勝", cfg.useDiamondLover, editable && !!s)}
+        ${renderToggleRow("useTraitor", "🗡️ 叛徒與黨羽（革命擴充）", "教父無美酒失手時奪權成新教父（強制 0 美酒）", cfg.useTraitor, editable && !!s)}
+        ${renderToggleRow("useCrookedLawyer", "⚖️ 貪污律師（革命擴充）", "取代 1 名司機；隨首輪被指認對象決定陣營", cfg.useCrookedLawyer, editable && !!s)}
+        ${renderToggleRow("useFakeDiamond", "💚 假鑽石（革命擴充）", "取代 1 名臥底；首次被指認可亮假鑽免死", cfg.useFakeDiamond, editable && !!s)}
+        ${renderToggleRow("fellowshipCleanNaming", "🕊️ 團契溫和命名", "將教父／美酒／開火顯示為大老／特飲券／拍檯", cfg.fellowshipCleanNaming, editable && !!s)}
+        <div class="toggle-row">
+          <div>
+            <strong>✊ 革命分子數量（革命擴充）</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);">取代臥底探員；被指認即引爆革命</div>
+          </div>
+          <select id="sel-rev-count" class="select" style="width:auto;" ${editable && s ? "" : "disabled"}>
+            <option value="0" ${cfg.revolutionariesCount === 0 ? "selected" : ""}>0 名</option>
+            <option value="1" ${cfg.revolutionariesCount === 1 ? "selected" : ""}>1 名</option>
+            <option value="2" ${cfg.revolutionariesCount === 2 ? "selected" : ""}>2 名</option>
+          </select>
+        </div>
+        <h3 class="serif" style="color:var(--accent-brass);margin:16px 0 8px;">📥 JSON 配置匯入／匯出</h3>
+        <div style="padding:12px;border:1px dashed rgba(212,175,55,0.45);border-radius:10px;text-align:center;">
+          <textarea id="txt-settings-json" class="input" rows="3" style="font-family:monospace;font-size:0.8rem;">${escapeHtml(JSON.stringify(cfg, null, 2))}</textarea>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-brass" id="btn-import-json" ${editable && s ? "" : "disabled"}>📥 套用 JSON</button>
+            <button type="button" class="btn btn-sm" id="btn-export-json">📤 下載 JSON</button>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll("[data-apply-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const preset = CLIENT_CONFIG.DEFAULT_PRESETS.find(x => x.id === btn.dataset.applyPreset);
+          if (preset) sendWS({ type: "UPDATE_SETTINGS", patch: preset.patch });
+        });
+      });
+      document.querySelectorAll("[data-setting-toggle]").forEach(chk => {
+        chk.addEventListener("change", () => sendWS({ type: "UPDATE_SETTINGS", patch: { [chk.dataset.settingToggle]: !!chk.checked } }));
+      });
+      document.getElementById("sel-rev-count")?.addEventListener("change", (e) => sendWS({ type: "UPDATE_SETTINGS", patch: { revolutionariesCount: Number(e.target.value) } }));
+      document.getElementById("btn-import-json")?.addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse(document.getElementById("txt-settings-json").value);
+          sendWS({ type: "UPDATE_SETTINGS", patch: parsed });
+          showToast("已套用 JSON 設定！");
+        } catch (_) {
+          showToast("JSON 格式不正確，請檢查括號與引號。", true);
+        }
+      });
+      document.getElementById("btn-export-json")?.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "mafia-de-cuba-config.json";
+        a.click();
+      });
+    }
+
+    function renderToggleRow(key, title, desc, checked, enabled) {
+      return `
+        <div class="toggle-row">
+          <div>
+            <strong>${title}</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);">${desc}</div>
+          </div>
+          <input type="checkbox" data-setting-toggle="${key}" ${checked ? "checked" : ""} ${enabled ? "" : "disabled"} style="width:20px;height:20px;cursor:pointer;">
+        </div>
+      `;
+    }
+
+    function openHostDialog() {
+      renderHostBody();
+      document.getElementById("dlg-host").showModal();
+    }
+
+    function renderHostBody() {
+      const s = app.state;
+      if (!s) {
+        document.getElementById("host-content").innerHTML = `<p style="color:var(--text-muted);">開房後即可在此使用主持救援與全場控制功能。</p>`;
+        return;
+      }
+      const host = isHost();
+      document.getElementById("host-content").innerHTML = `
+        <p style="margin-top:0;font-size:0.88rem;color:var(--text-muted);">
+          ${host ? "你是本房房主，以下救援指令會即時同步所有手機與大螢幕。" : "你並非本房房主，僅可檢視狀態。"}
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" id="host-joker-plus" ${host ? "" : "disabled"}>🥃 美酒 +1</button>
+            <button type="button" class="btn" id="host-joker-minus" ${host ? "" : "disabled"}>🥃 美酒 -1</button>
+            <button type="button" class="btn" id="host-timer-toggle" ${host ? "" : "disabled"}>⏱️ 暫停／繼續計時</button>
+            <button type="button" class="btn" id="host-timer-reset" ${host ? "" : "disabled"}>🔄 重設計時</button>
+          </div>
+          ${s.phase === "PASSING_BOX" ? `<button type="button" class="btn btn-brass" id="host-force-box" ${host ? "" : "disabled"}>⏭️ 強制替卡住的玩家完成傳盒</button>` : ""}
+          ${s.phase !== "LOBBY" && s.phase !== "SETTLEMENT" ? `<button type="button" class="btn btn-crimson" id="host-force-settle" ${host ? "" : "disabled"}>🏁 立即跳至結算並揭曉全場真相</button>` : ""}
+          <button type="button" class="btn" id="host-back-lobby" ${host ? "" : "disabled"}>🚪 結束本局・全體返回等候室</button>
+        </div>
+      `;
+
+      document.getElementById("host-joker-plus")?.addEventListener("click", () => sendWS({ type: "HOST_ADJUST_JOKERS", delta: 1 }));
+      document.getElementById("host-joker-minus")?.addEventListener("click", () => sendWS({ type: "HOST_ADJUST_JOKERS", delta: -1 }));
+      document.getElementById("host-timer-toggle")?.addEventListener("click", () => sendWS({ type: "HOST_TOGGLE_TIMER", action: "TOGGLE" }));
+      document.getElementById("host-timer-reset")?.addEventListener("click", () => sendWS({ type: "HOST_TOGGLE_TIMER", action: "RESET" }));
+      document.getElementById("host-force-box")?.addEventListener("click", () => sendWS({ type: "HOST_FORCE_ADVANCE_BOX" }));
+      document.getElementById("host-force-settle")?.addEventListener("click", () => {
+        if (!window.confirm("確定要立即結束本局並揭曉全場身份？")) return;
+        sendWS({ type: "HOST_FORCE_SETTLEMENT" });
+        document.getElementById("dlg-host").close();
+      });
+      document.getElementById("host-back-lobby")?.addEventListener("click", () => {
+        sendWS({ type: "RETURN_TO_LOBBY" });
+        document.getElementById("dlg-host").close();
+      });
+    }
+
+    function refreshOpenDialogs() {
+      if (document.getElementById("dlg-settings")?.open) renderSettingsBody();
+      if (document.getElementById("dlg-host")?.open) renderHostBody();
+    }
+
+    function init() {
+      document.getElementById("btn-qr")?.addEventListener("click", openQrDialog);
+      document.getElementById("btn-rules")?.addEventListener("click", openRulesDialog);
+      document.getElementById("btn-settings")?.addEventListener("click", openSettingsDialog);
+      document.getElementById("btn-host")?.addEventListener("click", openHostDialog);
+      document.getElementById("btn-sfx")?.addEventListener("click", (e) => {
+        SFX.muted = !SFX.muted;
+        e.currentTarget.textContent = SFX.muted ? "🔇" : "🔊";
+      });
+      document.getElementById("btn-reset")?.addEventListener("click", () => {
+        if (app.state && isHost() && app.state.phase !== "LOBBY") {
+          if (window.confirm("要結束本局並返回等候室嗎？")) sendWS({ type: "RETURN_TO_LOBBY" });
+          return;
+        }
+        if (window.confirm("確定要離開目前房間並返回首頁嗎？")) {
+          app.roomCode = "";
+          app.state = null;
+          if (app.ws) { try { app.ws.close(); } catch (_) {} }
+          document.getElementById("nav-room-pill").style.display = "none";
+          render();
+        }
+      });
+
+      document.getElementById("btn-copy-link")?.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(window.location.href); showToast("已複製入房連結！"); }
+        catch (_) { showToast("請手動複製網址列連結。", true); }
+      });
+
+      document.querySelectorAll("[data-close-dialog]").forEach(btn => {
+        btn.addEventListener("click", () => document.getElementById(btn.dataset.closeDialog)?.close());
+      });
+      document.querySelectorAll("dialog").forEach(dlg => {
+        dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable) return;
+        if (e.code === "Space" && app.state && app.state.phase === "INVESTIGATION" && (isHost() || app.playerId === app.state.activeBossId)) {
+          e.preventDefault();
+          sendWS({ type: "HOST_TOGGLE_TIMER", action: "TOGGLE" });
+        }
+      });
+
+      app.uiTickTimer = setInterval(() => {
+        if (!app.state) return;
+        const timerEl = document.getElementById("hud-timer");
+        if (timerEl && app.state.timer) timerEl.textContent = formatTime(getLiveRemainingSeconds(app.state.timer));
+        const cleanEl = document.getElementById("cleaner-countdown");
+        if (cleanEl && app.state.pendingAccusation) {
+          cleanEl.textContent = (Math.max(0, app.state.pendingAccusation.expiresAt - Date.now()) / 1000).toFixed(1);
+        }
+      }, 200);
+
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
